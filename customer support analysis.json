@@ -1,0 +1,155 @@
+{
+  "name": "customer support analysis",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -48
+      ],
+      "id": "25fd56c2-1f6f-4065-ac49-47c3a42e4e87",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1pCkXdH8by_yEObyztTMV_YX0AUcv7hgk0ybEaFtIJdw",
+          "mode": "list",
+          "cachedResultName": "Customer tickets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pCkXdH8by_yEObyztTMV_YX0AUcv7hgk0ybEaFtIJdw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1078265901,
+          "mode": "list",
+          "cachedResultName": "razorpay_support_tickets_100",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pCkXdH8by_yEObyztTMV_YX0AUcv7hgk0ybEaFtIJdw/edit#gid=1078265901"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        -48
+      ],
+      "id": "f671fb21-4196-4b61-bc3f-9f6a6e6f198d",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Flaa8I08FdcJUe3R",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        112,
+        -48
+      ],
+      "id": "7b023780-96ba-4e70-85f1-6b3b77a61d3a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "id": "22d04c77-a2c3-425a-bbcf-f6d0e8ea3269",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Itwmz4PA3o0OxSZW",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        176,
+        192
+      ],
+      "id": "5046b783-1a4e-4f97-9330-a47b634a6286",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3919e923-f46f-433c-81b4-d9eeda832fbb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "602e3d47901a1043633c939d3500eb3d2f5a0fa050993bfd1f0854a3effb429b"
+  },
+  "nodeGroups": [],
+  "id": "qKZROoS79PKeHVnZ",
+  "tags": []
+}
